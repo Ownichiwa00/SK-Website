@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recommendations | Commissioner Oni</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --medium-gray: #2a2a2a;
+      --light-gray: #3a3a3a;
+      --text-color: #e8e8e8;
+      --highlight: #666;
+    }
+
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-color);
+      background-color: var(--black);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('C:/Users/GINO/Desktop/ONI WEBSITE/COVER PHOTO.png') no-repeat center center fixed;
+      background-size: cover;
+      filter: blur(10px) brightness(0.5);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(0, 0, 0, 0.8);
+      border-bottom: 1px solid var(--highlight);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo-img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--text-color);
+      cursor: pointer;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      padding: 10px 20px;
+      background-color: var(--medium-gray);
+      color: var(--text-color);
+      border: 1px solid var(--highlight);
+      border-radius: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .nav-button:hover {
+      background-color: var(--light-gray);
+      transform: scale(1.05);
+    }
+
+    .main-content {
+      text-align: center;
+      padding: 60px 2% 30px;
+      background: rgba(20, 20, 20, 0.8);
+      width: 100%;
+    }
+
+    .title {
+      font-size: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 100%;
+      margin: 0 auto 30px;
+    }
+
+    .course-section {
+      text-align: left;
+      margin: 50px 0 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: var(--highlight);
+      border-bottom: 1px solid var(--highlight);
+      padding-bottom: 10px;
+    }
+
+    .square-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    @media (max-width: 800px) {
+      .square-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .square {
+      display: flex;
+      background-color: var(--light-gray);
+      border: 2px solid var(--highlight);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 8px rgba(255,255,255,0.2);
+    }
+
+    .square:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px var(--highlight);
+    }
+
+    .square img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 20px;
+      object-fit: cover;
+      border: 2px solid var(--text-color);
+    }
+
+    .square-info {
+      flex: 1;
+      text-align: left;
+      padding: 20px;
+    }
+
+    .square-info p {
+      margin-bottom: 10px;
+    }
+
+    .square-info a {
+      color: var(--text-color);
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    footer {
+      background: var(--dark-gray);
+      color: var(--text-color);
+      padding: 40px 5% 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      border-top: 1px solid var(--highlight);
+    }
+
+    .footer-column {
+      flex: 1 1 250px;
+    }
+
+    .footer-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--highlight);
+      padding-bottom: 5px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--text-color);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .footer-link i {
+      margin-right: 8px;
+    }
+
+    .footer-link:hover {
+      color: var(--highlight);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 30px;
+      width: 100%;
+      color: #aaa;
+      border-top: 1px solid var(--highlight);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html"><img src="C:/Users/GINO/Desktop/ONI WEBSITE/LOGO.jpg" alt="Commissioner Oni Logo" class="logo-img" /></a>
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-button">Home</a>
+      <a href="recommendation.html" class="nav-button">Recommendation</a>
+      <a href="services.html" class="nav-button">Services Offered</a>
+      <a href="feedbacks.html" class="nav-button">Feedbacks</a>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <h1 class="title">RECOMMENDATIONS</h1>
+    <p class="subtitle">Explore Commissioner Oni's reliable platforms through this creative layout.</p>
+    <div class="square-grid">
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Master of Arts in Teaching Science</h2>
+      <div class="square">
+      <img src="C:/Users/GINO/Desktop/ONI WEBSITE/OTITS DP.jpg" alt="Jeanne Paul Raymundo">
+      <div class="square-info">
+        <p><strong>About Jeanne Paul:</strong> Jeanne Paul S. Raymundo is an accomplished educator and researcher with a Master's in Teaching Science and a Bachelor's in Secondary Education (Biological Sciences) from the University of Rizal System Morong. A pioneer teacher at Morong Integrated Science High School, he authored advanced curricula and has published widely in international journals. He’s a three-time Outstanding Researcher in his district and two-time Gawad Kampilan finalist.</p>
+        <p><strong>Expertise:</strong> Currently serves as a Public School Teacher, Research Coordinator, SIP Trainer, Research Consultant, Data Analyst, and Peer Reviewer for both ETCOR and international journals. Specializes in PLS-SEM, CB-SEM, and mathematical modeling.</p>
+        <a href="https://www.facebook.com/jeannepaul.raymundo" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.facebook.com/share/197EwiYc2g/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://scholar.google.com/citations?user=PtzzSxoAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+        <a href="https://ejournals.ph/function/author.php?id=26330" target="_blank"><i class="fas fa-book-open"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Elementary Education</h2>
+      <div class="square">
+      <img src="C:/Users/GINO/Desktop/ONI WEBSITE/KAMI DP.jpg" alt="Kamiari Works">
+      <div class="square-info">
+        <p><strong>About Kamiari:</strong> Kamiari Works on the Go! Since 2022, I have been working as an Academic Commissioner and have catered thousands of academic outputs, digital projects, and various paperworks. KamiWorks handles both rush and non-rush outputs throughout the year.</p>
+       <p><strong>Credentials:</strong> Licensed Professional Teacher, Civil Service Passer, Student Organization Adviser, Academic Server Owner. Expert in research and thesis making, education-related outputs, general paperworks, write-ups, and both digital and traditional art creation.</p>
+        <a href="mailto:kamiari.works@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/kamiworks2024" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://twitter.com/kamiariworks" target="_blank"><i class="fab fa-x-twitter"></i></a>
+       <a href="https://t.me/Primelit" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="https://www.facebook.com/share/g/1EnCes6omY/?mibextid=A7sQZp" target="_blank"><i class="fas fa-users"></i></a>
+  </div>
+</div>
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Biology </h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/ALLY DP.jpg" alt="Ally">
+        <div class="square-info">
+          <p><strong>About Ally:</strong> Greetings, monsieur n' mademoiselle! I am 𝐀𝐥𝐥𝐲 𝐖𝐨𝐫𝐤𝐬, an established academic buddy that works to offer you high-quality outputs, guidance and support in your academic endeavours. I have finished BS Biology, Major in Ecology, a consistent Dean's lister, Best Thesis Presenter, a former Red Cross Youth member, also a former SSG Public Information officer and was a consistent honor student (Elem to Highschool level)</p>
+          <p><strong>Status:</strong> Graduate</p>
+          <a href="https://www.facebook.com/profile.php?id=61568292623280" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.facebook.com/ally.works.2024" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://facebook.com/groups/460274020507726/" target="_blank"><i class="fas fa-users"></i></a>
+          <a href="https://t.me/Ally_Commissions" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="https://x.com/AllyWorks17" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.linkedin.com/in/ally-works-7b4a95343" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Architecture</h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/AEYE DP.jpg" alt="Arki MJ">
+        <div class="square-info">
+          <p><strong>About Me:</strong> Hi! I’m Arki Mj, a licensed architect with 9 years of experience in design and site work, formerly part of the leading construction and retail developer in the Philippines. I’m a best thesis awardee in both manuscript and drawing translation, a freelance writer, and an academic consultant for Architecture students with a 100% thesis success rate. Since 2022, I’ve been running an academic server supporting students with manuscript development and architectural drawings, blending industry expertise with digital and graphic design skills.</p>
+          <p><strong>Credentials:</strong> Licensed Architect, Former Architect at #1 Construction/Retail Developer in the Philippines, 9 Years Experience, Best Thesis Awardee (Manuscript & Drawing Translation), Freelance Writer & Academic Consultant, Graphics and Digital Artist, Academic Server Owner Since 2022, 100% Thesis Success Rate.</p>
+          <a href="https://facebook.com/emjcommissions" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://facebook.com/thisismjslzr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/arkimjcomms" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://t.me/arkimj" target="_blank"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Civil Engineering</h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/PHIL DP.jpg" alt="Phil Commissions">
+        <div class="square-info">    
+          <p><strong>About Phil :</strong> Welcome to Phil Commissions! Embark on a journey of excellence with a dedicated 4th-year Civil Engineering student and a certified Safety Officer I (BOSH) and Safety Officer II (COSH), ready to assist in academic, non-academic, and tutoring commissions. Now also offering Crypto-related and Game Pilot inquiries!</p>
+          <p><strong> Status: </strong> Ongoing 4th year </p>
+          <a href="mailto:philcommissions.off@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/PhilCommissions" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/philcommissions/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://twitter.com/PhilCommissions" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://t.me/philcommissions" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="https://discord.gg/ac6E2q9F" target="_blank"><i class="fab fa-discord"></i></a>
+          <a href="https://www.tiktok.com/@philcommissions" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/LOVE DP.jpg" alt="Love">
+        <div class="square-info">
+          <p><strong>About Love:</strong> Dean’s Lister & STEM honors student. Passionate writer, former class & org leader. Freelancer with strong English skills. Advocate for kindness & love my motto: "To be loved is to be known."</p>
+             <p><strong>Status:</strong> Graduate </p>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="https://web.telegram.org/k/#@MishayeHelps" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.instagram.com/mishayehelps" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://x.com/MishayeHelps19" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/JHEARL DP.jpg" alt="Jhearl Robles">
+       <div class="square-info">
+          <p><strong>About Jhearl:</strong> Hi! I’m Jhearl Robles, a Civil Engineering student and passionate writer dedicated to academic writing, books, and poetry. Since 2022, I’ve catered to over 3,000 commissions including research papers, theses, and engineering subjects. I aim to create insightful stories and heartfelt poems that inspire readers.</p>
+           <p><strong>Credentials:</strong> Civil Engineering Student, Academic Commissioner Since 2022, Book and Poems Writer, Consistent Honor Student Since Elementary, Best Researcher (SHS), Expert in Research and Thesis Writing.</p>
+         <a href="mailto:maxhearl@yahoo.com" target="_blank"><i class="fas fa-envelope"></i></a>
+         <a href="https://facebook.com/s.maxhearl" target="_blank"><i class="fab fa-facebook"></i></a>
+         <a href="https://www.instagram.com/maxhearl" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://t.me/max" target="_blank"><i class="fab fa-telegram"></i></a>
+        <a href="https://www.facebook.com/share/g/1EnCes6omY/?mibextid=A7sQZp" target="_blank"><i class="fas fa-users"></i></a>
+       </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Business Administration </h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/LERAJE DP.jpg" alt="Leraje">
+        <div class="square-info">
+          <p><strong>About Leraje:</strong> I am Leraje Cage, currently pursuing a Bachelor of Science in Business Administration at La Salle University. I graduated with high honors in the Accountancy Business Management (ABM) strand, ranking among the top 10 students in my class during senior high and beyond.</p>
+          <p><strong>Status:</strong> Ongoing 3rd year </p>
+          <a href="mailto:lerajecage@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+          <a href="https://web.telegram.org/k/#@liveloveleraje" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61559639002662" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/ALEXIS.jpg" alt="Alexis">
+        <div class="square-info">
+          <p><strong>About Alexis:</strong> Hi, this is Alexis Jigh. I am a marketing management undergraduate. I have graduated my senior high school journey with highest honorable rank in Accountancy and Business Management (ABM) strand. I've been a consistent honorable student since I was in elementary. I've also served as a campus journalist in editorial writing and a former secretary of SSLG. I have participated in International Math Olympiad and bagged a silver medal.</p>
+          <p><strong>Status:</strong> Ongoing 4th year </p>
+          <a href="https://www.facebook.com/profile.php?id=61572276029278" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://x.com/alexisjighcomms?t=qJzBwvgb1NL3H1MmDwiEGw&s=09" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.tiktok.com/@alexisacadcomm?_t=ZS-8yXHDLmQhKz&_r=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Journalism </h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/VON DP.jpg" alt="Ate Von">
+        <div class="square-info">
+          <p><strong>About Ate Von:</strong> Ate Von is a trusted academic and creative partner, helping students and professionals. Known for clear, credible, and reliable outputs, she has worked with 1,700+ clients locally and abroad.</p>
+          <p><strong>Status:</strong> Graduate</p>
+          <a href="https://x.com/atevon_backup" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://web.facebook.com/von.comms" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://t.me/vonvonii" target="_blank"><i class="fab fa-telegram"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Science in Information Technology (Game Development) </h2>
+      <div class="square">
+         <img src="C:/Users/GINO/Desktop/ONI WEBSITE/MAESTRO DP.jpg" alt="Maestro Lorenzo">
+         <div class="square-info">
+          <p><strong>About Lorenzo:</strong> An aspiring hybrid app developer and UI/UX designer passionate about building applications that make business processes more efficient. Lorenzo develops in .NET frameworks such as ASP.NET Web Core MVC and MAUI Blazor Hybrid to ensure a seamless and visually appealing user experience. He is also a game developer using Unity and C#.</p>
+          <p><strong>Credentials:</strong> 4th Year Information Technology Student, Academic Commissioner since 2023, Best Research Awardee (STEM), Hackathon Participant (FusionHacks2 - 2025), Hybrid App Dev (MAUI), Java Desktop App Developer, UI/UX Designer, 3D Graphics Designer, Wattpad Author.</p>
+          <a href="mailto:edriclawrencesulit@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.facebook.com/maestrolorenzo.dev/" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://github.com/Ic3Spy" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.instagram.com/maestro_lorenzo" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <h2 class="footer-heading" style="grid-column: 1 / -1; margin-top: 30px;">Bachelor of Technology and Livelihood Education Major in Industrial Arts  </h2>
+      <div class="square">
+        <img src="C:/Users/GINO/Desktop/ONI WEBSITE/VENGE DP.jpg" alt="Venge">
+        <div class="square-info">
+          <p><strong>About Venge:</strong> Venge is a BTLED-Industrial Arts graduate, former Feature Editor of The Geyser, and a consistent academic achiever (Dean’s & President’s Lister). With honors in STEM and recognition for research excellence, she served as a Multimedia Officer for COMETI. A dedicated scholar and creative professional passionate about innovation and education.</p>
+          <p><strong>Status:</strong> Graduate </p>
+          <a href="https://www.facebook.com/geligeliiii#" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="mailto:vengeallauigan@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.instagram.com/vvvvensh?igsh=eG84YWNybXptbDVr" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-column">
+      <h3 class="footer-heading">Contact</h3>
+      <a href="mailto:tanjicommissions@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> tanjicommissions@gmail.com</a>
+      <a href="https://t.me/CommissionerOwni" class="footer-link"><i class="fab fa-telegram"></i> @CommissionerOwni</a>
+      <a href="https://www.facebook.com/CommissionerOnii" class="footer-link"><i class="fab fa-facebook"></i> Gino Carlo Biong </a>
+    </div>
+    <div class="footer-column">
+      <h3 class="footer-heading">Working Hours</h3>
+      <div class="footer-link"><i class="fas fa-clock"></i> 6:00 PM - 9:00 AM Daily</div>
+      <div class="footer-link"><i class="fas fa-calendar-week"></i> Available 7 days a week</div>
+    </div>
+    <div class="footer-column">
+      <h3 class="footer-heading">Quick Links</h3>
+      <a href="index.html" class="footer-link"><i class="fas fa-home"></i> Home</a>
+      <a href="services.html" class="footer-link"><i class="fas fa-list"></i> Services Offered</a>
+      <a href="recommendation.html" class="footer-link"><i class="fas fa-star"></i> Recommendations</a>
+      <a href="feedbacks.html" class="footer-link"><i class="fas fa-comments"></i> Feedbacks</a>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Commissioner Oni. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

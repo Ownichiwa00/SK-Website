@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gino Carlo Biong | Formerly Commissioner Oni</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --medium-gray: #2a2a2a;
+      --light-gray: #3a3a3a;
+      --text-color: #e8e8e8;
+      --highlight: #666;
+    }
+
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-color);
+      background-color: var(--black);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('images/cover-photo.png') no-repeat center center fixed;
+      background-size: cover;
+      filter: blur(10px) brightness(0.5);
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(0, 0, 0, 0.8);
+      border-bottom: 1px solid var(--highlight);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo-img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--text-color);
+      cursor: pointer;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      padding: 10px 20px;
+      background-color: var(--medium-gray);
+      color: var(--text-color);
+      border: 1px solid var(--highlight);
+      border-radius: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .nav-button:hover {
+      background-color: var(--light-gray);
+      transform: scale(1.05);
+    }
+
+    .main-content {
+      text-align: center;
+      padding: 60px 10% 30px;
+      background: rgba(20, 20, 20, 0.8);
+    }
+
+    .title {
+      font-size: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 10px;
+      color: var(--text-color);
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #ccc;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding: 60px 5%;
+      background: rgba(30, 30, 30, 0.95);
+    }
+
+    .about-image {
+      flex: 1 1 300px;
+      max-width: 350px;
+      border-radius: 12px;
+      border: 2px solid var(--highlight);
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .about-text {
+      flex: 2 1 500px;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--highlight);
+      padding-bottom: 8px;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      margin-bottom: 15px;
+      color: #ddd;
+    }
+
+    footer {
+      background: var(--dark-gray);
+      color: var(--text-color);
+      padding: 40px 5% 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      border-top: 1px solid var(--highlight);
+    }
+
+    .footer-column {
+      flex: 1 1 250px;
+    }
+
+    .footer-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--highlight);
+      padding-bottom: 5px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--text-color);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .footer-link i {
+      margin-right: 8px;
+    }
+
+    .footer-link:hover {
+      color: var(--highlight);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 30px;
+      width: 100%;
+      color: #aaa;
+      border-top: 1px solid var(--highlight);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html"><img src="C:\Users\GINO\Desktop\ONI WEBSITE\image\LOGO.jpg" alt="Gino Carlo Biong Logo" class="logo-img" /></a>
+      <div class="nav-buttons">
+        <a href="index.html" class="nav-button">Home</a>
+        <a href="recommendation.html" class="nav-button">Recommendation</a>
+        <a href="services.html" class="nav-button">Services Offered</a>
+        <a href="feedbacks.html" class="nav-button">Feedbacks</a>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <h1 class="title">GINO CARLO BIONG</h1>
+      <p class="subtitle">Formerly Commissioner Oni — Empowering communities through technology, governance, and service excellence.</p>
+    </div>
+
+    <section class="about-section">
+      <img src="images/grad-pic.jpg" alt="Gino Carlo Biong" class="about-image">
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>Gino Carlo Biong, formerly known as Commissioner Oni, is a graduate of the Bachelor of Science in Information Technology (BSIT) program. He also possesses a solid academic foundation in Accountancy, Business, and Management (ABM).</p>
+        <p>He has held several key leadership roles in local governance, including Barangay Assistant Secretary, Head of Environment and Natural Resources, Head of the Public Employment Services Unit, and Secretary of Justice. These positions underscore his dedication to community development, environmental sustainability, and inclusive public service.</p>
+        <p>In addition to his public service background, Gino provides a wide range of professional services such as academic assistance, IT solutions, business consultancy, and content development. Known for his integrity, professionalism, and client-focused approach, he ensures high-quality outcomes backed by fair pricing and transparent policies.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-column">
+        <h3 class="footer-heading">Contact</h3>
+        <a href="mailto:tanjicommissions@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> tanjicommissions@gmail.com</a>
+        <a href="https://t.me/CommissionerOwni" class="footer-link"><i class="fab fa-telegram"></i> @CommissionerOwni</a>
+        <a href="https://www.facebook.com/CommissionerOnii" class="footer-link"><i class="fab fa-facebook"></i> Gino Carlo Biong </a>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-heading">Working Hours</h3>
+        <div class="footer-link"><i class="fas fa-clock"></i> 6:00 PM – 9:00 AM (Daily)</div>
+        <div class="footer-link"><i class="fas fa-calendar-week"></i> Open 7 days a week</div>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-heading">Quick Links</h3>
+        <a href="index.html" class="footer-link"><i class="fas fa-home"></i> Home</a>
+        <a href="services.html" class="footer-link"><i class="fas fa-list"></i> Services Offered</a>
+        <a href="recommendation.html" class="footer-link"><i class="fas fa-star"></i> Recommendations</a>
+        <a href="feedbacks.html" class="footer-link"><i class="fas fa-comments"></i> Feedbacks</a>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 Gino Carlo Biong. All rights reserved.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

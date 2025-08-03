@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feedback | Gino Carlo Biong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --medium-gray: #2a2a2a;
+      --light-gray: #3a3a3a;
+      --text-color: #e8e8e8;
+      --highlight: #6666;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-color);
+      background-color: var(--black);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('C:/Users/GINO/Desktop/ONI WEBSITE/COVER PHOTO.png') no-repeat center center fixed;
+      background-size: cover;
+      filter: blur(10px) brightness(0.4);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(0, 0, 0, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--highlight);
+    }
+
+    .logo-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid var(--text-color);
+      object-fit: cover;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-button {
+      padding: 10px 18px;
+      background-color: var(--medium-gray);
+      color: var(--text-color);
+      border: 1px solid var(--highlight);
+      border-radius: 25px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .nav-button:hover {
+      background-color: var(--highlight);
+      color: #000;
+    }
+
+    .feedback-section {
+      padding: 60px 10%;
+      background-color: rgba(0, 0, 0, 0.6);
+      color: var(--text-color);
+    }
+
+    .feedback-section h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      background: var(--medium-gray);
+      border: 1px solid var(--highlight);
+      border-radius: 8px;
+      color: var(--text-color);
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      background-color: var(--highlight);
+      color: #000;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #888;
+    }
+
+    footer {
+      background: var(--dark-gray);
+      color: var(--text-color);
+      padding: 40px 5% 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      border-top: 1px solid var(--highlight);
+    }
+
+    .footer-column {
+      flex: 1 1 250px;
+    }
+
+    .footer-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--highlight);
+      padding-bottom: 5px;
+    }
+
+    .footer-link {
+      display: block;
+      color: var(--text-color);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .footer-link:hover {
+      color: var(--highlight);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.8rem;
+      margin-top: 30px;
+      width: 100%;
+      color: #aaa;
+      border-top: 1px solid var(--highlight);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="C:/Users/GINO/Desktop/ONI WEBSITE/LOGO.jpg" class="logo-img" alt="Logo"></a>
+  <div class="nav-buttons">
+    <a href="index.html" class="nav-button">Home</a>
+    <a href="recommendation.html" class="nav-button">Recommendation</a>
+    <a href="services.html" class="nav-button">Services Offered</a>
+    <a href="feedbacks.html" class="nav-button">Feedbacks</a>
+  </div>
+</header>
+
+<section class="feedback-section">
+  <h1>Leave Your Feedback</h1>
+  <form action="#" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Your Feedback..." required></textarea>
+    <button type="submit">Submit Feedback</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-column">
+    <h3 class="footer-heading">Contact</h3>
+    <a href="mailto:tanjicommissions@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> tanjicommissions@gmail.com</a>
+    <a href="https://t.me/CommissionerOwni" class="footer-link"><i class="fab fa-telegram"></i> @CommissionerOwni</a>
+    <a href="https://www.facebook.com/CommissionerOnii" class="footer-link"><i class="fab fa-facebook"></i> Gino Carlo Biong</a>
+  </div>
+  <div class="footer-column">
+    <h3 class="footer-heading">Working Hours</h3>
+    <div class="footer-link"><i class="fas fa-clock"></i> 6:00 PM – 9:00 AM (Daily)</div>
+    <div class="footer-link"><i class="fas fa-calendar-week"></i> Open 7 Days a Week</div>
+  </div>
+  <div class="footer-column">
+    <h3 class="footer-heading">Quick Links</h3>
+    <a href="index.html" class="footer-link"><i class="fas fa-home"></i> Home</a>
+    <a href="services.html" class="footer-link"><i class="fas fa-briefcase"></i> Services</a>
+    <a href="recommendation.html" class="footer-link"><i class="fas fa-star"></i> Recommendations</a>
+    <a href="feedbacks.html" class="footer-link"><i class="fas fa-comment"></i> Feedbacks</a>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Gino Carlo Biong. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
